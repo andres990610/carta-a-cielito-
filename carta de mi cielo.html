@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta para ti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#2b2b2b;
+      --accent:#e75480;
+      --accent-dark:#c2185b;
+      --paper:#fffaf3;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      background:linear-gradient(135deg,#fff0f5 0%, #ffe4e1 100%);
+      color:var(--ink);
+      font-family:"Playfair Display", Georgia, serif;
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      position:relative;
+      z-index:1;
+    }
+    .envelope{
+      position:relative;
+      width:min(96vw, 820px);
+      height:min(80vh, 560px);
+      background:var(--paper);
+      border-radius:16px;
+      border:3px solid #f7c7c7;
+      box-shadow:0 20px 60px rgba(0,0,0,.2);
+      overflow:hidden;
+      transition:transform .6s ease, box-shadow .6s ease;
+    }
+    .envelope:hover{transform:translateY(-2px); box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .flap{
+      position:absolute;
+      inset:0 0 auto 0;
+      height:36%;
+      background:linear-gradient(180deg,#fddde6 0%, #fbb2c9 100%);
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      transform-origin:top;
+      transition:transform .8s cubic-bezier(.2,.7,.2,1);
+      z-index:3;
+      border-bottom:1px solid rgba(0,0,0,.08);
+    }
+    .letter{
+      position:absolute;
+      inset:6% 5% 6% 5%;
+      background:var(--paper);
+      border:2px solid #f8bbd0;
+      border-radius:14px;
+      padding:34px clamp(18px, 3.2vw, 40px);
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      transform:translateY(40%);
+      transition:transform .9s cubic-bezier(.2,.7,.2,1);
+      overflow:auto;
+      z-index:1;
+    }
+    .open .flap{transform:rotateX(180deg);}
+    .open .letter{transform:translateY(0);}
+    .btn{
+      position:absolute;
+      bottom:14px; left:50%;
+      transform:translateX(-50%);
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      font-family:inherit;
+      font-size:17px;
+      padding:12px 20px;
+      border-radius:30px;
+      cursor:pointer;
+      letter-spacing:.5px;
+      box-shadow:0 6px 14px rgba(231,84,128,.4);
+      z-index:5;
+      transition:background .2s ease, transform .1s ease;
+    }
+    .btn:hover{background:var(--accent-dark)}
+    .btn:active{transform:translateX(-50%) scale(.96)}
+    .paper-text{
+      font-size:clamp(18px, 2.1vw, 21px);
+      line-height:1.9;
+      color:#2d2319;
+      text-wrap:pretty;
+    }
+    h1{
+      margin:0 0 16px 0;
+      font-weight:600;
+      font-size:clamp(22px, 2.8vw, 28px);
+      color:#c2185b;
+    }
+    .saludo{font-weight:600}
+    .firma{
+      margin-top:18px;
+      font-family:"Dancing Script", cursive;
+      font-size:clamp(26px, 3.2vw, 32px);
+      color:#e75480;
+    }
+    /* Corazones flotando */
+    .hearts{
+      position:fixed;
+      top:0; left:0; width:100%; height:100%;
+      overflow:hidden;
+      z-index:0;
+      pointer-events:none;
+    }
+    .heart{
+      position:absolute;
+      bottom:-50px;
+      color:rgba(231,84,128,.6);
+      font-size:20px;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(0) scale(1); opacity:1;}
+      100%{transform:translateY(-110vh) scale(1.5); opacity:0;}
+    }
+    /* Flores decorativas */
+    .flowers-top, .flowers-bottom{
+      text-align:center;
+      font-size:30px;
+      color:#f06292;
+    }
+  </style>
+</head>
+<body>
+  <!-- Corazones flotando -->
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <section class="envelope" id="envelope">
+      <div class="flap"></div>
+      <article class="letter" aria-live="polite">
+        <div class="flowers-top">🌸 🌺 🌷 💐 🌹</div>
+        <div class="paper-text">
+          <h1>Para ti, con todo mi corazón</h1>
+          <p class="saludo">Mi cielo,</p>
+          <p>Hoy quiero regalarte algo que va más allá de una simple flor. Los crisantemos, en la tradición china, son parte de los <em>Cuatro Gentiles</em>. Representan el otoño, la nobleza y una belleza que no se marchita con el tiempo.</p>
+          <p>Así es como siento lo nuestro: algo que quiero que florezca con delicadeza, que se mantenga firme y hermoso aun cuando pasen las estaciones.</p>
+          <p>Este detalle no es solo un regalo; es una promesa. Una promesa de intenciones puras, de amor sincero y de querer construir contigo algo duradero y lleno de momentos felices.</p>
+          <p>Por eso, con el corazón latiendo fuerte y la ilusión de un nuevo comienzo, quiero preguntarte:<br><strong style="color:#e75480; font-size:1.2em;">¿Quieres ser mi novia?</strong></p>
+          <p>Prometo que, como este crisantemo, mi amor será siempre constante, noble y lleno de vida.</p>
+          <p class="firma">Con cariño y emoción,<br>Tu cielo</p>
+        </div>
+        <div class="flowers-bottom">🌹 💐 🌷 🌺 🌸</div>
+      </article>
+      <button class="btn" id="openBtn" aria-controls="envelope" aria-expanded="false">Abrir carta 💌</button>
+    </section>
+  </div>
+  <script>
+    // Animación de corazones flotando
+    const heartsContainer = document.getElementById('hearts');
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (16+Math.random()*20) + 'px';
+      heart.style.animationDuration = (4+Math.random()*4) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(()=> heart.remove(), 7000);
+    }
+    setInterval(createHeart, 600);
+
+    // Botón abrir/cerrar
+    const envelope = document.getElementById('envelope');
+    const btn = document.getElementById('openBtn');
+    let opened = false;
+    btn.addEventListener('click', () => {
+      opened = !opened;
+      envelope.classList.toggle('open', opened);
+      btn.textContent = opened ? 'Cerrar carta 💌' : 'Abrir carta 💌';
+      btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
